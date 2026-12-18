@@ -1,0 +1,1129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GymStatus {
+  pending
+  trial
+  active
+  suspended
+  cancelled
+
+  @@map("gym_status")
+}
+
+enum MemberStatus {
+  active
+  inactive
+  expired
+  frozen
+  suspended
+  pending_payment
+  trial
+  cancelled
+
+  @@map("member_status")
+}
+
+model Gyms {
+  id                                           String                           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                                         String
+  slug                                         String
+  status                                       GymStatus
+  owner_name                                   String
+  email                                        String
+  phone                                        String
+  whatsapp                                     String?
+  address                                      Json                             @default("{}") @db.JsonB
+  gst_number                                   String?
+  category                                     String?
+  logo_key                                     String?
+  approved_at                                  DateTime?                        @db.Timestamptz
+  created_at                                   DateTime                         @default(now()) @db.Timestamptz
+  updated_at                                   DateTime                         @default(now()) @db.Timestamptz
+  deleted_at                                   DateTime?                        @db.Timestamptz
+  back_branches_gym_id                         Branches[]                       @relation("branches_gym_id_gyms")
+  back_gym_users_gym_id                        GymUsers[]                       @relation("gym_users_gym_id_gyms")
+  back_roles_gym_id                            Roles[]                          @relation("roles_gym_id_gyms")
+  back_gym_subscriptions_gym_id                GymSubscriptions[]               @relation("gym_subscriptions_gym_id_gyms")
+  back_members_gym_id                          Members[]                        @relation("members_gym_id_gyms")
+  back_membership_plans_gym_id                 MembershipPlans[]                @relation("membership_plans_gym_id_gyms")
+  back_payments_gym_id                         Payments[]                       @relation("payments_gym_id_gyms")
+  back_emi_schedules_gym_id                    EmiSchedules[]                   @relation("emi_schedules_gym_id_gyms")
+  back_emi_installments_gym_id                 EmiInstallments[]                @relation("emi_installments_gym_id_gyms")
+  back_invoices_gym_id                         Invoices[]                       @relation("invoices_gym_id_gyms")
+  back_attendance_devices_gym_id               AttendanceDevices[]              @relation("attendance_devices_gym_id_gyms")
+  back_attendance_gym_id                       Attendance[]                     @relation("attendance_gym_id_gyms")
+  back_audit_logs_gym_id                       AuditLogs[]                      @relation("audit_logs_gym_id_gyms")
+  back_support_tickets_gym_id                  SupportTickets[]                 @relation("support_tickets_gym_id_gyms")
+  back_notifications_gym_id                    Notifications[]                  @relation("notifications_gym_id_gyms")
+  back_trainers_gym_id                         Trainers[]                       @relation("trainers_gym_id_gyms")
+  back_trainer_assignments_gym_id              TrainerAssignments[]             @relation("trainer_assignments_gym_id_gyms")
+  back_exercises_gym_id                        Exercises[]                      @relation("exercises_gym_id_gyms")
+  back_workout_plans_gym_id                    WorkoutPlans[]                   @relation("workout_plans_gym_id_gyms")
+  back_workout_sessions_gym_id                 WorkoutSessions[]                @relation("workout_sessions_gym_id_gyms")
+  back_diet_plans_gym_id                       DietPlans[]                      @relation("diet_plans_gym_id_gyms")
+  back_fitness_assessments_gym_id              FitnessAssessments[]             @relation("fitness_assessments_gym_id_gyms")
+  back_fitness_progress_gym_id                 FitnessProgress[]                @relation("fitness_progress_gym_id_gyms")
+  back_classes_gym_id                          Classes[]                        @relation("classes_gym_id_gyms")
+  back_class_bookings_gym_id                   ClassBookings[]                  @relation("class_bookings_gym_id_gyms")
+  back_staff_gym_id                            Staff[]                          @relation("staff_gym_id_gyms")
+  back_staff_attendance_gym_id                 StaffAttendance[]                @relation("staff_attendance_gym_id_gyms")
+  back_employee_shifts_gym_id                  EmployeeShifts[]                 @relation("employee_shifts_gym_id_gyms")
+  back_leave_requests_gym_id                   LeaveRequests[]                  @relation("leave_requests_gym_id_gyms")
+  back_payroll_gym_id                          Payroll[]                        @relation("payroll_gym_id_gyms")
+  back_leads_gym_id                            Leads[]                          @relation("leads_gym_id_gyms")
+  back_follow_ups_gym_id                       FollowUps[]                      @relation("follow_ups_gym_id_gyms")
+  back_expense_categories_gym_id               ExpenseCategories[]              @relation("expense_categories_gym_id_gyms")
+  back_expenses_gym_id                         Expenses[]                       @relation("expenses_gym_id_gyms")
+  back_suppliers_gym_id                        Suppliers[]                      @relation("suppliers_gym_id_gyms")
+  back_products_gym_id                         Products[]                       @relation("products_gym_id_gyms")
+  back_inventory_gym_id                        Inventory[]                      @relation("inventory_gym_id_gyms")
+  back_equipment_gym_id                        Equipment[]                      @relation("equipment_gym_id_gyms")
+  back_notification_templates_gym_id           NotificationTemplates[]          @relation("notification_templates_gym_id_gyms")
+  back_automation_rules_gym_id                 AutomationRules[]                @relation("automation_rules_gym_id_gyms")
+  back_automation_logs_gym_id                  AutomationLogs[]                 @relation("automation_logs_gym_id_gyms")
+  back_member_documents_gym_id                 MemberDocuments[]                @relation("member_documents_gym_id_gyms")
+  back_gym_settings_gym_id                     GymSettings[]                    @relation("gym_settings_gym_id_gyms")
+  back_member_users_gym_id                     MemberUsers[]                    @relation("member_users_gym_id_gyms")
+  back_member_communication_preferences_gym_id MemberCommunicationPreferences[] @relation("member_communication_preferences_gym_id_gyms")
+  back_platform_transactions_gym_id            PlatformTransactions[]           @relation("platform_transactions_gym_id_gyms")
+  back_payment_transactions_gym_id             PaymentTransactions[]            @relation("payment_transactions_gym_id_gyms")
+  back_attendance_device_events_gym_id         AttendanceDeviceEvents[]         @relation("attendance_device_events_gym_id_gyms")
+  back_payment_intents_gym_id                  PaymentIntents[]                 @relation("payment_intents_gym_id_gyms")
+
+  @@map("gyms")
+}
+
+model Branches {
+  id                                       String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                   String              @db.Uuid
+  name                                     String
+  code                                     String
+  address                                  Json                @default("{}") @db.JsonB
+  timezone                                 String              @default("Asia/Kolkata")
+  is_active                                Boolean             @default(true)
+  created_at                               DateTime            @default(now()) @db.Timestamptz
+  updated_at                               DateTime            @default(now()) @db.Timestamptz
+  back_gym_users_gym_id_branch_id          GymUsers[]          @relation("gym_users_gym_id_branch_id_branches")
+  back_members_gym_id_branch_id            Members[]           @relation("members_gym_id_branch_id_branches")
+  back_memberships_gym_id_branch_id        Memberships[]       @relation("memberships_gym_id_branch_id_branches")
+  back_attendance_devices_gym_id_branch_id AttendanceDevices[] @relation("attendance_devices_gym_id_branch_id_branches")
+  back_attendance_gym_id_branch_id         Attendance[]        @relation("attendance_gym_id_branch_id_branches")
+  back_trainers_gym_id_branch_id           Trainers[]          @relation("trainers_gym_id_branch_id_branches")
+  back_classes_gym_id_branch_id            Classes[]           @relation("classes_gym_id_branch_id_branches")
+  back_staff_gym_id_branch_id              Staff[]             @relation("staff_gym_id_branch_id_branches")
+  back_staff_attendance_gym_id_branch_id   StaffAttendance[]   @relation("staff_attendance_gym_id_branch_id_branches")
+  back_employee_shifts_gym_id_branch_id    EmployeeShifts[]    @relation("employee_shifts_gym_id_branch_id_branches")
+  back_leads_gym_id_branch_id              Leads[]             @relation("leads_gym_id_branch_id_branches")
+  back_expenses_gym_id_branch_id           Expenses[]          @relation("expenses_gym_id_branch_id_branches")
+  back_inventory_gym_id_branch_id          Inventory[]         @relation("inventory_gym_id_branch_id_branches")
+  back_equipment_gym_id_branch_id          Equipment[]         @relation("equipment_gym_id_branch_id_branches")
+  rel_gym_id                               Gyms                @relation("branches_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, code])
+  @@unique([gym_id, id])
+  @@map("branches")
+}
+
+model Users {
+  id                                   String               @id @db.Uuid
+  email                                String
+  full_name                            String
+  phone                                String?
+  created_at                           DateTime             @default(now()) @db.Timestamptz
+  updated_at                           DateTime             @default(now()) @db.Timestamptz
+  disabled_at                          DateTime?            @db.Timestamptz
+  password_hash                        String?
+  back_gym_users_user_id               GymUsers[]           @relation("gym_users_user_id_users")
+  back_platform_admins_user_id         PlatformAdmins[]     @relation("platform_admins_user_id_users")
+  back_gym_applications_reviewed_by    GymApplications[]    @relation("gym_applications_reviewed_by_users")
+  back_audit_logs_actor_id             AuditLogs[]          @relation("audit_logs_actor_id_users")
+  back_support_tickets_requester_id    SupportTickets[]     @relation("support_tickets_requester_id_users")
+  back_support_tickets_assigned_to     SupportTickets[]     @relation("support_tickets_assigned_to_users")
+  back_notifications_recipient_id      Notifications[]      @relation("notifications_recipient_id_users")
+  back_trainers_user_id                Trainers[]           @relation("trainers_user_id_users")
+  back_diet_plans_author_id            DietPlans[]          @relation("diet_plans_author_id_users")
+  back_fitness_assessments_assessed_by FitnessAssessments[] @relation("fitness_assessments_assessed_by_users")
+  back_staff_user_id                   Staff[]              @relation("staff_user_id_users")
+  back_leave_requests_reviewed_by      LeaveRequests[]      @relation("leave_requests_reviewed_by_users")
+  back_leads_assigned_to               Leads[]              @relation("leads_assigned_to_users")
+  back_follow_ups_actor_id             FollowUps[]          @relation("follow_ups_actor_id_users")
+  back_expenses_created_by             Expenses[]           @relation("expenses_created_by_users")
+  back_inventory_created_by            Inventory[]          @relation("inventory_created_by_users")
+  back_member_users_user_id            MemberUsers[]        @relation("member_users_user_id_users")
+  back_platform_settings_updated_by    PlatformSettings[]   @relation("platform_settings_updated_by_users")
+
+  @@unique([email])
+  @@map("users")
+}
+
+model AuthSessions {
+  id         String   @id @db.Uuid
+  user_id    String   @db.Uuid
+  token_hash String   @unique
+  expires_at DateTime @db.Timestamptz
+  created_at DateTime @default(now()) @db.Timestamptz
+
+  @@index([user_id, expires_at])
+  @@map("auth_sessions")
+}
+
+model PasswordResetTokens {
+  id         String    @id @db.Uuid
+  user_id    String    @db.Uuid
+  token_hash String    @unique
+  expires_at DateTime  @db.Timestamptz
+  used_at    DateTime? @db.Timestamptz
+  created_at DateTime  @default(now()) @db.Timestamptz
+
+  @@index([user_id, expires_at])
+  @@map("password_reset_tokens")
+}
+
+model GymUsers {
+  gym_id                         String      @db.Uuid
+  user_id                        String      @db.Uuid
+  branch_id                      String?     @db.Uuid
+  status                         String      @default("invited")
+  created_at                     DateTime    @default(now()) @db.Timestamptz
+  back_user_roles_gym_id_user_id UserRoles[] @relation("user_roles_gym_id_user_id_gym_users")
+  rel_gym_id                     Gyms        @relation("gym_users_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_user_id                    Users       @relation("gym_users_user_id_users", fields: [user_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id           Branches?   @relation("gym_users_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@id([gym_id, user_id])
+  @@map("gym_users")
+}
+
+model Roles {
+  id                            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                        String?           @db.Uuid
+  name                          String
+  is_system                     Boolean           @default(false)
+  back_role_permissions_role_id RolePermissions[] @relation("role_permissions_role_id_roles")
+  back_user_roles_role_id       UserRoles[]       @relation("user_roles_role_id_roles")
+  rel_gym_id                    Gyms?             @relation("roles_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, name])
+  @@map("roles")
+}
+
+model Permissions {
+  key                                  String            @id
+  description                          String
+  back_role_permissions_permission_key RolePermissions[] @relation("role_permissions_permission_key_permissions")
+
+  @@map("permissions")
+}
+
+model RolePermissions {
+  role_id            String       @db.Uuid
+  permission_key     String
+  rel_role_id        Roles?       @relation("role_permissions_role_id_roles", fields: [role_id], references: [id], onDelete: Cascade)
+  rel_permission_key Permissions? @relation("role_permissions_permission_key_permissions", fields: [permission_key], references: [key], onDelete: Restrict)
+
+  @@id([role_id, permission_key])
+  @@map("role_permissions")
+}
+
+model UserRoles {
+  gym_id             String    @db.Uuid
+  user_id            String    @db.Uuid
+  role_id            String    @db.Uuid
+  rel_role_id        Roles?    @relation("user_roles_role_id_roles", fields: [role_id], references: [id], onDelete: Restrict)
+  rel_gym_id_user_id GymUsers? @relation("user_roles_gym_id_user_id_gym_users", fields: [gym_id, user_id], references: [gym_id, user_id], onDelete: Restrict)
+
+  @@id([gym_id, user_id, role_id])
+  @@map("user_roles")
+}
+
+model PlatformAdmins {
+  user_id         String    @id @db.Uuid
+  role            String
+  mfa_enrolled_at DateTime? @db.Timestamptz
+  created_at      DateTime  @default(now()) @db.Timestamptz
+  rel_user_id     Users?    @relation("platform_admins_user_id_users", fields: [user_id], references: [id], onDelete: Restrict)
+
+  @@map("platform_admins")
+}
+
+model SubscriptionPlans {
+  id                             String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                           String
+  prices                         Json               @default("{}") @db.JsonB
+  limits                         Json               @default("{}") @db.JsonB
+  modules                        Json               @default("[]") @db.JsonB
+  active                         Boolean            @default(true)
+  created_at                     DateTime           @default(now()) @db.Timestamptz
+  back_gym_subscriptions_plan_id GymSubscriptions[] @relation("gym_subscriptions_plan_id_subscription_plans")
+
+  @@map("subscription_plans")
+}
+
+model GymSubscriptions {
+  id           String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id       String             @db.Uuid
+  plan_id      String?            @db.Uuid
+  status       String
+  period_start DateTime?          @db.Date
+  period_end   DateTime?          @db.Date
+  created_at   DateTime           @default(now()) @db.Timestamptz
+  rel_gym_id   Gyms               @relation("gym_subscriptions_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_plan_id  SubscriptionPlans? @relation("gym_subscriptions_plan_id_subscription_plans", fields: [plan_id], references: [id], onDelete: Restrict)
+
+  @@map("gym_subscriptions")
+}
+
+model GymApplications {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_name        String
+  owner_name      String
+  email           String
+  phone           String
+  payload         Json      @default("{}") @db.JsonB
+  status          String    @default("submitted")
+  reviewed_by     String?   @db.Uuid
+  reviewed_at     DateTime? @db.Timestamptz
+  created_at      DateTime  @default(now()) @db.Timestamptz
+  rel_reviewed_by Users?    @relation("gym_applications_reviewed_by_users", fields: [reviewed_by], references: [id], onDelete: Restrict)
+
+  @@map("gym_applications")
+}
+
+model Members {
+  id                                                     String                           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                                 String                           @db.Uuid
+  branch_id                                              String                           @db.Uuid
+  member_number                                          String
+  full_name                                              String
+  email                                                  String?
+  phone                                                  String
+  whatsapp                                               String?
+  date_of_birth                                          DateTime?                        @db.Date
+  gender                                                 String?
+  address                                                Json                             @default("{}") @db.JsonB
+  emergency_contact                                      Json                             @default("{}") @db.JsonB
+  medical_notes                                          String?
+  fitness_goals                                          String?
+  status                                                 MemberStatus
+  joined_on                                              DateTime                         @db.Date
+  assigned_trainer_id                                    String?                          @db.Uuid
+  referral_source                                        String?
+  notes                                                  String?
+  created_at                                             DateTime                         @default(now()) @db.Timestamptz
+  updated_at                                             DateTime                         @default(now()) @db.Timestamptz
+  deleted_at                                             DateTime?                        @db.Timestamptz
+  back_memberships_gym_id_member_id                      Memberships[]                    @relation("memberships_gym_id_member_id_members")
+  back_payments_gym_id_member_id                         Payments[]                       @relation("payments_gym_id_member_id_members")
+  back_invoices_gym_id_member_id                         Invoices[]                       @relation("invoices_gym_id_member_id_members")
+  back_attendance_gym_id_member_id                       Attendance[]                     @relation("attendance_gym_id_member_id_members")
+  back_trainer_assignments_gym_id_member_id              TrainerAssignments[]             @relation("trainer_assignments_gym_id_member_id_members")
+  back_workout_plans_gym_id_member_id                    WorkoutPlans[]                   @relation("workout_plans_gym_id_member_id_members")
+  back_workout_sessions_gym_id_member_id                 WorkoutSessions[]                @relation("workout_sessions_gym_id_member_id_members")
+  back_diet_plans_gym_id_member_id                       DietPlans[]                      @relation("diet_plans_gym_id_member_id_members")
+  back_fitness_assessments_gym_id_member_id              FitnessAssessments[]             @relation("fitness_assessments_gym_id_member_id_members")
+  back_fitness_progress_gym_id_member_id                 FitnessProgress[]                @relation("fitness_progress_gym_id_member_id_members")
+  back_class_bookings_gym_id_member_id                   ClassBookings[]                  @relation("class_bookings_gym_id_member_id_members")
+  back_member_documents_gym_id_member_id                 MemberDocuments[]                @relation("member_documents_gym_id_member_id_members")
+  back_member_users_gym_id_member_id                     MemberUsers[]                    @relation("member_users_gym_id_member_id_members")
+  back_member_communication_preferences_gym_id_member_id MemberCommunicationPreferences[] @relation("member_communication_preferences_gym_id_member_id_members")
+  back_payment_intents_gym_id_member_id                  PaymentIntents[]                 @relation("payment_intents_gym_id_member_id_members")
+  rel_gym_id                                             Gyms                             @relation("members_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id                                   Branches                         @relation("members_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_assigned_trainer_id                         Trainers?                        @relation("members_gym_id_assigned_trainer_id_trainers", fields: [gym_id, assigned_trainer_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, member_number])
+  @@unique([gym_id, id])
+  @@map("members")
+}
+
+model MembershipPlans {
+  id                                   String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                               String        @db.Uuid
+  name                                 String
+  duration_days                        Int
+  price                                Decimal       @db.Decimal(12, 2)
+  tax_rate                             Decimal       @default(0) @db.Decimal(12, 2)
+  rules                                Json          @default("{}") @db.JsonB
+  active                               Boolean       @default(true)
+  created_at                           DateTime      @default(now()) @db.Timestamptz
+  back_memberships_gym_id_plan_id      Memberships[] @relation("memberships_gym_id_plan_id_membership_plans")
+  back_leads_gym_id_interested_plan_id Leads[]       @relation("leads_gym_id_interested_plan_id_membership_plans")
+  rel_gym_id                           Gyms          @relation("membership_plans_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, id])
+  @@map("membership_plans")
+}
+
+model Memberships {
+  id                                        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                    String           @db.Uuid
+  member_id                                 String           @db.Uuid
+  plan_id                                   String           @db.Uuid
+  branch_id                                 String           @db.Uuid
+  status                                    String
+  starts_on                                 DateTime         @db.Date
+  ends_on                                   DateTime         @db.Date
+  total                                     Decimal          @db.Decimal(12, 2)
+  created_at                                DateTime         @default(now()) @db.Timestamptz
+  updated_at                                DateTime         @default(now()) @db.Timestamptz
+  back_emi_schedules_gym_id_membership_id   EmiSchedules[]   @relation("emi_schedules_gym_id_membership_id_memberships")
+  back_payment_intents_gym_id_membership_id PaymentIntents[] @relation("payment_intents_gym_id_membership_id_memberships")
+  rel_gym_id_member_id                      Members          @relation("memberships_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_plan_id                        MembershipPlans  @relation("memberships_gym_id_plan_id_membership_plans", fields: [gym_id, plan_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_branch_id                      Branches         @relation("memberships_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, id])
+  @@map("memberships")
+}
+
+model Payments {
+  id                                   String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                               String                @db.Uuid
+  member_id                            String                @db.Uuid
+  membership_id                        String?               @db.Uuid
+  amount                               Decimal               @db.Decimal(12, 2)
+  currency                             String
+  method                               String
+  status                               String
+  idempotency_key                      String?
+  external_reference                   String?
+  paid_at                              DateTime?             @db.Timestamptz
+  created_at                           DateTime              @default(now()) @db.Timestamptz
+  back_payment_transactions_payment_id PaymentTransactions[] @relation("payment_transactions_payment_id_payments")
+  rel_gym_id                           Gyms                  @relation("payments_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id                 Members               @relation("payments_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, idempotency_key])
+  @@map("payments")
+}
+
+model EmiSchedules {
+  id                                       String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                   String            @db.Uuid
+  membership_id                            String            @db.Uuid
+  frequency                                String
+  created_at                               DateTime          @default(now()) @db.Timestamptz
+  back_emi_installments_gym_id_schedule_id EmiInstallments[] @relation("emi_installments_gym_id_schedule_id_emi_schedules")
+  rel_gym_id                               Gyms              @relation("emi_schedules_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_membership_id                 Memberships       @relation("emi_schedules_gym_id_membership_id_memberships", fields: [gym_id, membership_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, id])
+  @@map("emi_schedules")
+}
+
+model EmiInstallments {
+  id                                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                              String           @db.Uuid
+  schedule_id                         String           @db.Uuid
+  installment_no                      Int
+  due_on                              DateTime         @db.Date
+  amount                              Decimal          @db.Decimal(12, 2)
+  amount_paid                         Decimal          @default(0) @db.Decimal(12, 2)
+  status                              String
+  back_payment_intents_installment_id PaymentIntents[] @relation("payment_intents_installment_id_emi_installments")
+  rel_gym_id                          Gyms             @relation("emi_installments_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_schedule_id              EmiSchedules     @relation("emi_installments_gym_id_schedule_id_emi_schedules", fields: [gym_id, schedule_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([schedule_id, installment_no])
+  @@map("emi_installments")
+}
+
+model Invoices {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  member_id            String   @db.Uuid
+  invoice_number       String
+  amounts              Json     @db.JsonB
+  issued_at            DateTime @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms     @relation("invoices_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("invoices_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, invoice_number])
+  @@map("invoices")
+}
+
+model AttendanceDevices {
+  id                                      String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                  String                   @db.Uuid
+  branch_id                               String                   @db.Uuid
+  name                                    String
+  adapter                                 String
+  status                                  String                   @default("unconfigured")
+  last_seen_at                            DateTime?                @db.Timestamptz
+  config                                  Json                     @default("{}") @db.JsonB
+  back_attendance_device_id               Attendance[]             @relation("attendance_device_id_attendance_devices")
+  back_attendance_device_events_device_id AttendanceDeviceEvents[] @relation("attendance_device_events_device_id_attendance_devices")
+  rel_gym_id                              Gyms                     @relation("attendance_devices_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id                    Branches                 @relation("attendance_devices_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("attendance_devices")
+}
+
+model Attendance {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String             @db.Uuid
+  branch_id            String             @db.Uuid
+  member_id            String             @db.Uuid
+  device_id            String?            @db.Uuid
+  method               String
+  checked_in_at        DateTime           @default(now()) @db.Timestamptz
+  checked_out_at       DateTime?          @db.Timestamptz
+  source_event_id      String?
+  rel_gym_id           Gyms               @relation("attendance_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_device_id        AttendanceDevices? @relation("attendance_device_id_attendance_devices", fields: [device_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches           @relation("attendance_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_member_id Members            @relation("attendance_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, source_event_id])
+  @@map("attendance")
+}
+
+model AuditLogs {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id       String?  @db.Uuid
+  actor_id     String?  @db.Uuid
+  action       String
+  entity_type  String
+  entity_id    String?  @db.Uuid
+  metadata     Json     @default("{}") @db.JsonB
+  created_at   DateTime @default(now()) @db.Timestamptz
+  rel_gym_id   Gyms?    @relation("audit_logs_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_actor_id Users?   @relation("audit_logs_actor_id_users", fields: [actor_id], references: [id], onDelete: Restrict)
+
+  @@map("audit_logs")
+}
+
+model SupportTickets {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id           String?  @db.Uuid
+  requester_id     String?  @db.Uuid
+  subject          String
+  category         String
+  status           String   @default("open")
+  assigned_to      String?  @db.Uuid
+  created_at       DateTime @default(now()) @db.Timestamptz
+  updated_at       DateTime @default(now()) @db.Timestamptz
+  rel_gym_id       Gyms?    @relation("support_tickets_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_requester_id Users?   @relation("support_tickets_requester_id_users", fields: [requester_id], references: [id], onDelete: Restrict)
+  rel_assigned_to  Users?   @relation("support_tickets_assigned_to_users", fields: [assigned_to], references: [id], onDelete: Restrict)
+
+  @@map("support_tickets")
+}
+
+model Notifications {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id           String?   @db.Uuid
+  recipient_id     String?   @db.Uuid
+  channel          String
+  template_key     String?
+  status           String
+  payload          Json      @default("{}") @db.JsonB
+  provider_id      String?
+  attempts         Int       @default(0)
+  last_error       String?
+  scheduled_at     DateTime? @db.Timestamptz
+  sent_at          DateTime? @db.Timestamptz
+  created_at       DateTime  @default(now()) @db.Timestamptz
+  rel_gym_id       Gyms?     @relation("notifications_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_recipient_id Users?    @relation("notifications_recipient_id_users", fields: [recipient_id], references: [id], onDelete: Restrict)
+
+  @@map("notifications")
+}
+
+model Trainers {
+  id                                         String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                                     String               @db.Uuid
+  user_id                                    String?              @db.Uuid
+  branch_id                                  String               @db.Uuid
+  qualifications                             Json                 @default("[]") @db.JsonB
+  specializations                            Json                 @default("[]") @db.JsonB
+  experience_years                           Int                  @default(0)
+  compensation                               Json                 @default("{}") @db.JsonB
+  availability                               Json                 @default("{}") @db.JsonB
+  active                                     Boolean              @default(true)
+  created_at                                 DateTime             @default(now()) @db.Timestamptz
+  back_members_gym_id_assigned_trainer_id    Members[]            @relation("members_gym_id_assigned_trainer_id_trainers")
+  back_trainer_assignments_gym_id_trainer_id TrainerAssignments[] @relation("trainer_assignments_gym_id_trainer_id_trainers")
+  back_workout_plans_gym_id_trainer_id       WorkoutPlans[]       @relation("workout_plans_gym_id_trainer_id_trainers")
+  back_classes_gym_id_trainer_id             Classes[]            @relation("classes_gym_id_trainer_id_trainers")
+  rel_gym_id                                 Gyms                 @relation("trainers_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_user_id                                Users?               @relation("trainers_user_id_users", fields: [user_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id                       Branches             @relation("trainers_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, id])
+  @@map("trainers")
+}
+
+model TrainerAssignments {
+  id                    String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                String    @db.Uuid
+  trainer_id            String    @db.Uuid
+  member_id             String    @db.Uuid
+  starts_on             DateTime  @db.Date
+  ends_on               DateTime? @db.Date
+  created_at            DateTime  @default(now()) @db.Timestamptz
+  rel_gym_id            Gyms      @relation("trainer_assignments_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_trainer_id Trainers  @relation("trainer_assignments_gym_id_trainer_id_trainers", fields: [gym_id, trainer_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_member_id  Members   @relation("trainer_assignments_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("trainer_assignments")
+}
+
+model Exercises {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id       String?  @db.Uuid
+  name         String
+  category     String
+  instructions String?
+  media_key    String?
+  created_at   DateTime @default(now()) @db.Timestamptz
+  rel_gym_id   Gyms?    @relation("exercises_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@map("exercises")
+}
+
+model WorkoutPlans {
+  id                            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                        String            @db.Uuid
+  member_id                     String            @db.Uuid
+  trainer_id                    String?           @db.Uuid
+  name                          String
+  schedule                      Json              @default("[]") @db.JsonB
+  starts_on                     DateTime?         @db.Date
+  ends_on                       DateTime?         @db.Date
+  created_at                    DateTime          @default(now()) @db.Timestamptz
+  back_workout_sessions_plan_id WorkoutSessions[] @relation("workout_sessions_plan_id_workout_plans")
+  rel_gym_id                    Gyms              @relation("workout_plans_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id          Members           @relation("workout_plans_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_trainer_id         Trainers?         @relation("workout_plans_gym_id_trainer_id_trainers", fields: [gym_id, trainer_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("workout_plans")
+}
+
+model WorkoutSessions {
+  id                   String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String       @db.Uuid
+  plan_id              String       @db.Uuid
+  member_id            String       @db.Uuid
+  completed_at         DateTime?    @db.Timestamptz
+  exercise_results     Json         @default("[]") @db.JsonB
+  notes                String?
+  rel_gym_id           Gyms         @relation("workout_sessions_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_plan_id          WorkoutPlans @relation("workout_sessions_plan_id_workout_plans", fields: [plan_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members      @relation("workout_sessions_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("workout_sessions")
+}
+
+model DietPlans {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String    @db.Uuid
+  member_id            String    @db.Uuid
+  author_id            String?   @db.Uuid
+  name                 String
+  meals                Json      @default("[]") @db.JsonB
+  targets              Json      @default("{}") @db.JsonB
+  starts_on            DateTime? @db.Date
+  ends_on              DateTime? @db.Date
+  created_at           DateTime  @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms      @relation("diet_plans_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_author_id        Users?    @relation("diet_plans_author_id_users", fields: [author_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members   @relation("diet_plans_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("diet_plans")
+}
+
+model FitnessAssessments {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  member_id            String   @db.Uuid
+  assessed_by          String?  @db.Uuid
+  assessed_at          DateTime @default(now()) @db.Timestamptz
+  metrics              Json     @default("{}") @db.JsonB
+  notes                String?
+  rel_gym_id           Gyms     @relation("fitness_assessments_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_assessed_by      Users?   @relation("fitness_assessments_assessed_by_users", fields: [assessed_by], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("fitness_assessments_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("fitness_assessments")
+}
+
+model FitnessProgress {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  member_id            String   @db.Uuid
+  recorded_at          DateTime @default(now()) @db.Timestamptz
+  weight_kg            Decimal? @db.Decimal(12, 2)
+  body_fat_pct         Decimal? @db.Decimal(12, 2)
+  measurements         Json     @default("{}") @db.JsonB
+  photo_key            String?
+  rel_gym_id           Gyms     @relation("fitness_progress_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("fitness_progress_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("fitness_progress")
+}
+
+model Classes {
+  id                                  String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                              String          @db.Uuid
+  branch_id                           String          @db.Uuid
+  trainer_id                          String?         @db.Uuid
+  name                                String
+  capacity                            Int
+  schedule                            Json            @default("{}") @db.JsonB
+  active                              Boolean         @default(true)
+  back_class_bookings_gym_id_class_id ClassBookings[] @relation("class_bookings_gym_id_class_id_classes")
+  rel_gym_id                          Gyms            @relation("classes_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id                Branches        @relation("classes_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_trainer_id               Trainers?       @relation("classes_gym_id_trainer_id_trainers", fields: [gym_id, trainer_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([gym_id, id])
+  @@map("classes")
+}
+
+model ClassBookings {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  class_id             String   @db.Uuid
+  member_id            String   @db.Uuid
+  session_at           DateTime @db.Timestamptz
+  status               String   @default("booked")
+  created_at           DateTime @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms     @relation("class_bookings_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_class_id  Classes  @relation("class_bookings_gym_id_class_id_classes", fields: [gym_id, class_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("class_bookings_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@unique([class_id, member_id, session_at])
+  @@map("class_bookings")
+}
+
+model Staff {
+  id                             String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                         String            @db.Uuid
+  user_id                        String?           @db.Uuid
+  branch_id                      String            @db.Uuid
+  designation                    String
+  employment_status              String            @default("active")
+  salary_terms                   Json              @default("{}") @db.JsonB
+  joined_on                      DateTime?         @db.Date
+  emergency_contact              Json              @default("{}") @db.JsonB
+  created_at                     DateTime          @default(now()) @db.Timestamptz
+  back_staff_attendance_staff_id StaffAttendance[] @relation("staff_attendance_staff_id_staff")
+  back_employee_shifts_staff_id  EmployeeShifts[]  @relation("employee_shifts_staff_id_staff")
+  back_leave_requests_staff_id   LeaveRequests[]   @relation("leave_requests_staff_id_staff")
+  back_payroll_staff_id          Payroll[]         @relation("payroll_staff_id_staff")
+  rel_gym_id                     Gyms              @relation("staff_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_user_id                    Users?            @relation("staff_user_id_users", fields: [user_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id           Branches          @relation("staff_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("staff")
+}
+
+model StaffAttendance {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String    @db.Uuid
+  staff_id             String    @db.Uuid
+  branch_id            String    @db.Uuid
+  clock_in             DateTime  @db.Timestamptz
+  clock_out            DateTime? @db.Timestamptz
+  source               String    @default("manual")
+  rel_gym_id           Gyms      @relation("staff_attendance_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_staff_id         Staff     @relation("staff_attendance_staff_id_staff", fields: [staff_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches  @relation("staff_attendance_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("staff_attendance")
+}
+
+model EmployeeShifts {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  staff_id             String   @db.Uuid
+  branch_id            String   @db.Uuid
+  starts_at            DateTime @db.Timestamptz
+  ends_at              DateTime @db.Timestamptz
+  rel_gym_id           Gyms     @relation("employee_shifts_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_staff_id         Staff    @relation("employee_shifts_staff_id_staff", fields: [staff_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches @relation("employee_shifts_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("employee_shifts")
+}
+
+model LeaveRequests {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id          String   @db.Uuid
+  staff_id        String   @db.Uuid
+  starts_on       DateTime @db.Date
+  ends_on         DateTime @db.Date
+  reason          String?
+  status          String   @default("pending")
+  reviewed_by     String?  @db.Uuid
+  rel_gym_id      Gyms     @relation("leave_requests_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_staff_id    Staff    @relation("leave_requests_staff_id_staff", fields: [staff_id], references: [id], onDelete: Restrict)
+  rel_reviewed_by Users?   @relation("leave_requests_reviewed_by_users", fields: [reviewed_by], references: [id], onDelete: Restrict)
+
+  @@map("leave_requests")
+}
+
+model Payroll {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id       String    @db.Uuid
+  staff_id     String    @db.Uuid
+  period_start DateTime  @db.Date
+  period_end   DateTime  @db.Date
+  gross        Decimal   @db.Decimal(12, 2)
+  deductions   Decimal   @default(0) @db.Decimal(12, 2)
+  paid_at      DateTime? @db.Timestamptz
+  reference    String?
+  rel_gym_id   Gyms      @relation("payroll_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_staff_id Staff     @relation("payroll_staff_id_staff", fields: [staff_id], references: [id], onDelete: Restrict)
+
+  @@map("payroll")
+}
+
+model Leads {
+  id                            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                        String           @db.Uuid
+  branch_id                     String           @db.Uuid
+  name                          String
+  phone                         String
+  email                         String?
+  source                        String?
+  interested_plan_id            String?          @db.Uuid
+  assigned_to                   String?          @db.Uuid
+  status                        String           @default("new")
+  follow_up_at                  DateTime?        @db.Timestamptz
+  notes                         String?
+  created_at                    DateTime         @default(now()) @db.Timestamptz
+  back_follow_ups_lead_id       FollowUps[]      @relation("follow_ups_lead_id_leads")
+  rel_gym_id                    Gyms             @relation("leads_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_assigned_to               Users?           @relation("leads_assigned_to_users", fields: [assigned_to], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id          Branches         @relation("leads_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_interested_plan_id MembershipPlans? @relation("leads_gym_id_interested_plan_id_membership_plans", fields: [gym_id, interested_plan_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("leads")
+}
+
+model FollowUps {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id       String   @db.Uuid
+  lead_id      String   @db.Uuid
+  actor_id     String?  @db.Uuid
+  channel      String
+  outcome      String?
+  notes        String?
+  occurred_at  DateTime @default(now()) @db.Timestamptz
+  rel_gym_id   Gyms     @relation("follow_ups_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_lead_id  Leads    @relation("follow_ups_lead_id_leads", fields: [lead_id], references: [id], onDelete: Restrict)
+  rel_actor_id Users?   @relation("follow_ups_actor_id_users", fields: [actor_id], references: [id], onDelete: Restrict)
+
+  @@map("follow_ups")
+}
+
+model ExpenseCategories {
+  id                        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                    String     @db.Uuid
+  name                      String
+  active                    Boolean    @default(true)
+  back_expenses_category_id Expenses[] @relation("expenses_category_id_expense_categories")
+  rel_gym_id                Gyms       @relation("expense_categories_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, name])
+  @@map("expense_categories")
+}
+
+model Expenses {
+  id                   String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String             @db.Uuid
+  branch_id            String             @db.Uuid
+  category_id          String?            @db.Uuid
+  vendor               String?
+  description          String
+  amount               Decimal            @db.Decimal(12, 2)
+  currency             String
+  method               String?
+  incurred_on          DateTime           @db.Date
+  status               String             @default("approved")
+  receipt_key          String?
+  created_by           String?            @db.Uuid
+  created_at           DateTime           @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms               @relation("expenses_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_category_id      ExpenseCategories? @relation("expenses_category_id_expense_categories", fields: [category_id], references: [id], onDelete: Restrict)
+  rel_created_by       Users?             @relation("expenses_created_by_users", fields: [created_by], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches           @relation("expenses_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("expenses")
+}
+
+model Suppliers {
+  id                         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                     String      @db.Uuid
+  name                       String
+  contact                    Json        @default("{}") @db.JsonB
+  created_at                 DateTime    @default(now()) @db.Timestamptz
+  back_inventory_supplier_id Inventory[] @relation("inventory_supplier_id_suppliers")
+  back_equipment_vendor_id   Equipment[] @relation("equipment_vendor_id_suppliers")
+  rel_gym_id                 Gyms        @relation("suppliers_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@map("suppliers")
+}
+
+model Products {
+  id                        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                    String      @db.Uuid
+  sku                       String
+  name                      String
+  unit_price                Decimal     @db.Decimal(12, 2)
+  quantity                  Int         @default(0)
+  reorder_level             Int         @default(0)
+  expires_on                DateTime?   @db.Date
+  active                    Boolean     @default(true)
+  back_inventory_product_id Inventory[] @relation("inventory_product_id_products")
+  rel_gym_id                Gyms        @relation("products_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, sku])
+  @@map("products")
+}
+
+model Inventory {
+  id                   String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String     @db.Uuid
+  branch_id            String     @db.Uuid
+  product_id           String     @db.Uuid
+  delta                Int
+  reason               String
+  supplier_id          String?    @db.Uuid
+  reference            String?
+  created_by           String?    @db.Uuid
+  created_at           DateTime   @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms       @relation("inventory_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_product_id       Products   @relation("inventory_product_id_products", fields: [product_id], references: [id], onDelete: Restrict)
+  rel_supplier_id      Suppliers? @relation("inventory_supplier_id_suppliers", fields: [supplier_id], references: [id], onDelete: Restrict)
+  rel_created_by       Users?     @relation("inventory_created_by_users", fields: [created_by], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches   @relation("inventory_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("inventory")
+}
+
+model Equipment {
+  id                   String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String     @db.Uuid
+  branch_id            String     @db.Uuid
+  name                 String
+  serial_number        String?
+  vendor_id            String?    @db.Uuid
+  purchased_on         DateTime?  @db.Date
+  warranty_until       DateTime?  @db.Date
+  condition            String     @default("good")
+  maintenance_log      Json       @default("[]") @db.JsonB
+  rel_gym_id           Gyms       @relation("equipment_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_vendor_id        Suppliers? @relation("equipment_vendor_id_suppliers", fields: [vendor_id], references: [id], onDelete: Restrict)
+  rel_gym_id_branch_id Branches   @relation("equipment_gym_id_branch_id_branches", fields: [gym_id, branch_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("equipment")
+}
+
+model NotificationTemplates {
+  id              String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id          String? @db.Uuid
+  key             String
+  channel         String
+  body            String
+  approval_status String  @default("draft")
+  rel_gym_id      Gyms?   @relation("notification_templates_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@unique([gym_id, key, channel])
+  @@map("notification_templates")
+}
+
+model AutomationRules {
+  id                           String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                       String           @db.Uuid
+  name                         String
+  trigger_key                  String
+  conditions                   Json             @default("{}") @db.JsonB
+  actions                      Json             @default("[]") @db.JsonB
+  enabled                      Boolean          @default(false)
+  created_at                   DateTime         @default(now()) @db.Timestamptz
+  back_automation_logs_rule_id AutomationLogs[] @relation("automation_logs_rule_id_automation_rules")
+  rel_gym_id                   Gyms             @relation("automation_rules_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@map("automation_rules")
+}
+
+model AutomationLogs {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id      String           @db.Uuid
+  rule_id     String?          @db.Uuid
+  event_key   String
+  status      String
+  attempts    Int              @default(0)
+  detail      Json             @default("{}") @db.JsonB
+  created_at  DateTime         @default(now()) @db.Timestamptz
+  rel_gym_id  Gyms             @relation("automation_logs_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_rule_id AutomationRules? @relation("automation_logs_rule_id_automation_rules", fields: [rule_id], references: [id], onDelete: Restrict)
+
+  @@map("automation_logs")
+}
+
+model MemberDocuments {
+  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id               String   @db.Uuid
+  member_id            String   @db.Uuid
+  file_key             String
+  kind                 String
+  created_at           DateTime @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms     @relation("member_documents_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("member_documents_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("member_documents")
+}
+
+model GymSettings {
+  gym_id             String   @id @db.Uuid
+  branding           Json     @default("{}") @db.JsonB
+  preferences        Json     @default("{}") @db.JsonB
+  integration_status Json     @default("{}") @db.JsonB
+  updated_at         DateTime @default(now()) @db.Timestamptz
+  rel_gym_id         Gyms?    @relation("gym_settings_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@map("gym_settings")
+}
+
+model MemberUsers {
+  gym_id               String   @db.Uuid
+  member_id            String   @db.Uuid
+  user_id              String   @db.Uuid
+  created_at           DateTime @default(now()) @db.Timestamptz
+  rel_gym_id           Gyms     @relation("member_users_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_user_id          Users    @relation("member_users_user_id_users", fields: [user_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members  @relation("member_users_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@id([gym_id, member_id])
+  @@unique([user_id])
+  @@map("member_users")
+}
+
+model MemberCommunicationPreferences {
+  gym_id               String    @db.Uuid
+  member_id            String    @db.Uuid
+  channel              String
+  opted_in             Boolean   @default(false)
+  consent_at           DateTime? @db.Timestamptz
+  revoked_at           DateTime? @db.Timestamptz
+  source               String?
+  rel_gym_id           Gyms      @relation("member_communication_preferences_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id Members   @relation("member_communication_preferences_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@id([gym_id, member_id, channel])
+  @@map("member_communication_preferences")
+}
+
+model PlatformSettings {
+  key            String   @id
+  value          Json     @db.JsonB
+  updated_by     String?  @db.Uuid
+  updated_at     DateTime @default(now()) @db.Timestamptz
+  rel_updated_by Users?   @relation("platform_settings_updated_by_users", fields: [updated_by], references: [id], onDelete: Restrict)
+
+  @@map("platform_settings")
+}
+
+model PlatformTransactions {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id             String?  @db.Uuid
+  amount             Decimal  @db.Decimal(12, 2)
+  currency           String
+  provider           String
+  provider_reference String?
+  status             String
+  kind               String
+  payload            Json     @default("{}") @db.JsonB
+  created_at         DateTime @default(now()) @db.Timestamptz
+  rel_gym_id         Gyms?    @relation("platform_transactions_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+
+  @@map("platform_transactions")
+}
+
+model PaymentTransactions {
+  id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id             String   @db.Uuid
+  payment_id         String   @db.Uuid
+  provider           String
+  provider_reference String?
+  status             String
+  payload            Json     @default("{}") @db.JsonB
+  created_at         DateTime @default(now()) @db.Timestamptz
+  rel_gym_id         Gyms     @relation("payment_transactions_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_payment_id     Payments @relation("payment_transactions_payment_id_payments", fields: [payment_id], references: [id], onDelete: Restrict)
+
+  @@map("payment_transactions")
+}
+
+model AttendanceDeviceEvents {
+  id                String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id            String            @db.Uuid
+  device_id         String            @db.Uuid
+  external_event_id String
+  member_number     String?
+  occurred_at       DateTime          @db.Timestamptz
+  outcome           String
+  detail            Json              @default("{}") @db.JsonB
+  created_at        DateTime          @default(now()) @db.Timestamptz
+  rel_gym_id        Gyms              @relation("attendance_device_events_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_device_id     AttendanceDevices @relation("attendance_device_events_device_id_attendance_devices", fields: [device_id], references: [id], onDelete: Restrict)
+
+  @@unique([device_id, external_event_id])
+  @@map("attendance_device_events")
+}
+
+model PaymentWebhookEvents {
+  provider     String
+  event_id     String
+  received_at  DateTime  @default(now()) @db.Timestamptz
+  processed_at DateTime? @db.Timestamptz
+  status       String
+  detail       Json      @default("{}") @db.JsonB
+
+  @@id([provider, event_id])
+  @@map("payment_webhook_events")
+}
+
+model PaymentIntents {
+  id                       String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id                   String           @db.Uuid
+  member_id                String           @db.Uuid
+  membership_id            String?          @db.Uuid
+  installment_id           String?          @db.Uuid
+  provider                 String
+  provider_order_id        String
+  amount                   Decimal          @db.Decimal(12, 2)
+  status                   String           @default("created")
+  payload                  Json             @default("{}") @db.JsonB
+  created_at               DateTime         @default(now()) @db.Timestamptz
+  rel_gym_id               Gyms             @relation("payment_intents_gym_id_gyms", fields: [gym_id], references: [id], onDelete: Restrict)
+  rel_installment_id       EmiInstallments? @relation("payment_intents_installment_id_emi_installments", fields: [installment_id], references: [id], onDelete: Restrict)
+  rel_gym_id_member_id     Members          @relation("payment_intents_gym_id_member_id_members", fields: [gym_id, member_id], references: [gym_id, id], onDelete: Restrict)
+  rel_gym_id_membership_id Memberships?     @relation("payment_intents_gym_id_membership_id_memberships", fields: [gym_id, membership_id], references: [gym_id, id], onDelete: Restrict)
+
+  @@map("payment_intents")
+}
+
+model GymAuditEvents {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gym_id      String?  @db.Uuid
+  actor_id    String?  @db.Uuid
+  action      String
+  entity_type String
+  entity_id   String?  @db.Uuid
+  metadata    Json     @default("{}") @db.JsonB
+  created_at  DateTime @default(now()) @db.Timestamptz
+
+  @@map("gym_audit_events")
+}

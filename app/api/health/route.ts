@@ -1,0 +1,3 @@
+import {NextResponse} from 'next/server';
+import {prisma} from '@/lib/prisma';
+export async function GET(){let database=false;try{await prisma.$queryRaw`SELECT 1`;database=true;}catch{}const integrations={razorpay:Boolean(process.env.RAZORPAY_KEY_ID&&process.env.RAZORPAY_KEY_SECRET),whatsapp:Boolean(process.env.WHATSAPP_CLOUD_TOKEN&&process.env.WHATSAPP_PHONE_NUMBER_ID),email:Boolean(process.env.RESEND_API_KEY),qr:Boolean(process.env.QR_ATTENDANCE_SECRET),biometric:Boolean(process.env.DEVICE_EVENT_HMAC_SECRET)};return NextResponse.json({status:database?'ready':'configuration_required',auth:'postgresql',database:database?'connected':'unavailable',integrations},{status:database?200:503});}

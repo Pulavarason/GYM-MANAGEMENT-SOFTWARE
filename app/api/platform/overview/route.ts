@@ -1,0 +1,6 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { ApiError, getActor, platformOnly, respondError } from '@/lib/server';
+export async function GET(){try{const actor=await getActor();if(!actor)throw new ApiError(401,'Sign in required.');platformOnly(actor);const [gyms,activeGyms,trialGyms,suspendedGyms,pendingApplications,totalGymMembers,activeSubscriptions,failedPayments,pendingPayments,revenue]=await Promise.all([
+ prisma.gyms.count(),prisma.gyms.count({where:{status:'active'}}),prisma.gyms.count({where:{status:'trial'}}),prisma.gyms.count({where:{status:'suspended'}}),prisma.gymApplications.count({where:{status:{in:['submitted','under_review']}}}),prisma.members.count(),prisma.gymSubscriptions.count({where:{status:'active'}}),prisma.platformTransactions.count({where:{status:'failed'}}),prisma.platformTransactions.count({where:{status:'pending'}}),prisma.platformTransactions.aggregate({where:{status:'paid'},_sum:{amount:true}})
+ ]);return NextResponse.json({gyms,activeGyms,trialGyms,suspendedGyms,pendingApplications,totalGymMembers,activeSubscriptions,failedPayments,pendingPayments,subscriptionRevenue:Number(revenue._sum.amount||0),currency:'INR',asOf:new Date().toISOString(),source:'postgresql'});}catch(e){return respondError(e);}}
