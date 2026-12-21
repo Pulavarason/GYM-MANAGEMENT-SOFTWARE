@@ -96,6 +96,12 @@ With no mail provider configured in development, recovery and invitation APIs re
 
 These integrations remain disabled until configured. No payment, message, or hardware event is simulated as successful.
 
+## Walk-in to member checkout
+
+Add a walk-in in **Leads & CRM**, set a follow-up date, and use **Join** on the lead when they sign up. **Plan catalog** → **Add starter packages** creates 1 month (₹2,000), 3 months (₹4,999), 6 months (₹6,999), and yearly (₹9,999) packages. The join screen can verify a student ID card and apply a staff-entered percentage discount, add monthly PT charges, and record any amount collected by cash, UPI, card, POS, bank transfer, or cheque. A partial payment leaves the membership pending with its remaining balance in the membership total.
+
+If an email address is supplied and `RESEND_API_KEY` is configured, GymOS sends a welcome email at checkout. It also schedules a seven-day expiry email. To deliver due expiry emails, configure `NOTIFICATION_CRON_SECRET` and call `POST /api/notifications/dispatch-scheduled` once a day with `Authorization: Bearer <NOTIFICATION_CRON_SECRET>`. Without the email key or a daily scheduler, the message is not delivered automatically. WhatsApp/SMS delivery still requires its provider credentials and approved templates.
+
 ## Checks
 
 ```sh

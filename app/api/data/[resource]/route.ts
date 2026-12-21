@@ -71,6 +71,9 @@ export async function POST(request: NextRequest, { params }: Context) {
     const body = await request.json(); if (!body || Array.isArray(body) || typeof body !== 'object') throw new ApiError(400, 'A JSON object is required.');
     const clean = { ...body, gym_id: gymId };
     delete clean.id; delete clean.created_at; delete clean.updated_at; delete clean.deleted_at;
+    // A branch is a top-level location record; selected workspace branch context
+    // must not be passed as a branch_id field when creating another branch.
+    if (resource === 'branches') { delete clean.branch_id; clean.timezone = 'Asia/Kolkata'; }
     if(branchScoped.has(resource)){if(actor.branchId)clean.branch_id=actor.branchId;else if(clean.branch_id){const valid=await dbRequest<Array<{id:string}>>(`branches?id=eq.${encodeURIComponent(clean.branch_id)}&gym_id=eq.${gymId}&select=id&limit=1`);if(!valid[0])throw new ApiError(400,'Branch does not belong to this gym.');}else if(['members','memberships','attendance','trainers','classes','staff','staff_attendance','employee_shifts','expenses','leads','equipment'].includes(resource))throw new ApiError(400,'Branch is required for this record.');}
     if (resource === 'members' && (!String(clean.full_name || '').trim() || !String(clean.phone || '').trim())) throw new ApiError(400, 'Member name and phone are required.');
     if (resource === 'payments') throw new ApiError(405, 'Record payments through the ledger endpoint.');
